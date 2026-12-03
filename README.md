@@ -9,40 +9,40 @@ Personalization must be a paper's main task or technical contribution.
 
 [Weekly highlights](#weekly-highlights) · [All papers](#papers) · [Contributing](#contributing)
 
-**371 papers across 5 research areas.**
+**389 papers across 5 research areas.**
 
 | Research area | What you will find | Papers |
 | :--- | :--- | ---: |
 | [Surveys & overviews](#1-survey--tutorial--framework) | Start here: surveys, tutorials, and frameworks. | 17 |
-| [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 100 |
-| [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 96 |
-| [Prompting & inference](#4-prompt--vector--decoding-time-methods) | Steer behavior with prompts, vectors, and decoding. | 59 |
-| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 99 |
+| [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 103 |
+| [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 104 |
+| [Prompting & inference](#4-prompt--vector--decoding-time-methods) | Steer behavior with prompts, vectors, and decoding. | 62 |
+| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 103 |
 <!-- paper-navigation:end -->
 
 ## Weekly highlights
 
 <!-- weekly-trend:start -->
-**Week of 2026-11-24** · Based on this week's screened papers, not a popularity ranking.
+**Week of 2026-12-02** · Based on this week's screened papers, not a popularity ranking.
 
-- 评测是最集中的主题，重点在于核验真实个体差异。
-- 记忆研究同时关注信息时效与系统成本，但个性化证据强弱不同。
-- 训练方法开始更细致地区分画像、动态状态与公共偏置。
+- 记忆研究集中于“如何使用用户历史”，而不只是保存历史。
+- 持续适配同时追求更新效率、服务效率和反馈效率。
+- 评测从静态匹配延伸到长期有效性与多种人格表达。
 
 <details>
 <summary>Read the full analysis / 展开完整趋势分析</summary>
 
-> **📌 本周趋势 · 2026-11-24**
+> **📌 本周趋势 · 2026-12-02**
 >
-> 本次共审阅 55 篇，接受 7 篇、候选 2 篇、拒绝 46 篇。以下观察仅基于本周筛选语料中的 9 篇接受与候选论文，不代表全球引用、下载或热度排名；拒绝论文仅计入筛选数量。没有前期对照数据，因此不判断环比增长。
+> 本轮共审阅 55 篇：接收 18 篇、候选 2 篇、拒绝 35 篇。以下仅依据本周筛选语料中的 20 篇接收及候选论文，不代表全球引用、下载或热度；拒绝论文仅计入筛选数量。缺少上期数据，因此不判断环比增长。
 >
-> 1. **评测是最集中的主题，重点在于核验真实个体差异。** 9 篇相关论文中有 4 篇属于评测类，且全部新增收录。年龄情感研究展示了平均预测准确却无法还原年龄效应的落差；UXBench Pro 用元评测检验用户模拟器和奖励模型；Personal Imitation Game 将对象细化到特定个人；MedGuardBench 则要求安全结论随患者事实正确变化。共同方向是用人类对照与个体信息干预检验个性化的真实性。
+> 1. **记忆研究集中于“如何使用用户历史”，而不只是保存历史。** 记忆类占 9/20，其中 8 篇接收、1 篇候选，是本轮最集中的方向。GistPilot 学习是否检索及查询粒度，AutoPersona 让偏好持续参与子任务，HyperHarness 生成用户专属检索与指导代码，HabitusMem 明确偏好的证据、范围和有效状态。候选 HoMe 进一步提示记忆流程本身可被优化，但其摘要尚未明确个性化是否为核心目标。
 >
-> 2. **记忆研究同时关注信息时效与系统成本，但个性化证据强弱不同。** 记忆类共 3 篇，其中仅 Some Memories Must Fade 已收录，其重点是用户事实的生命周期及过期弃答。候选 MemFolder 探索结构引导的记忆压缩，候选 RAG in a Trenchcoat 则在所测基准上检验复杂记忆组件是否值得其成本。这两篇提供效率方向的观察信号，但尚未明确证明特定用户记忆是核心贡献，不能与已收录工作等量看待。
+> 2. **持续适配同时追求更新效率、服务效率和反馈效率。** 训练及偏好优化类有 4 篇，提示类有 3 篇；效率议题也贯穿记忆类。WASP 避免反复处理完整历史，KVUse 减少画像预填充，HyperHarness 将逐用户搜索转为共享生成器的一次构建；MPG-DPO 节约偏好查询，VerRec 用语言反馈引导探索。这些结果衡量的是不同成本，阅读时应分别核对训练、部署、推理与人工反馈预算。
 >
-> 3. **训练方法开始更细致地区分画像、动态状态与公共偏置。** 2 篇训练类论文分别给出不同切入点：PsyWorld 用状态转移监督补充静态心理画像；What Gets Hacked 将奖励中跨用户共享的物品均值与用户残差分离。前者关注画像如何与当前情境共同预测行为，后者说明带有个性化来源的奖励仍可能驱动曝光坍缩。两者都提示，应检查模型实际利用了哪些个体相关信号。
+> 3. **评测从静态匹配延伸到长期有效性与多种人格表达。** 评测类占 4/20，其中 3 篇接收、1 篇候选。JARVIS-Bench 覆盖真实长期轨迹中的主动帮助与隐式偏好；Trait Collapse 区分外观一致与人格行为一致；机器人价值研究区分用户自身价值与期望助手价值。候选 Recall or Recheck? 用 513 个任务考察历史记忆和当前应用状态的取舍，但其与个人记忆、用户适配的关联仍待确认。
 >
-> **下周关注项：** 留意记忆工作是否同时报告用户状态变化后的更新、过期信息弃答，以及相对简单 RAG 的成本收益；尤其关注两篇候选能否提供明确的特定用户任务与对照实验，以判断其对个性化阅读清单的直接价值。
+> 4. **偏好表征更细化，但用户层面的证据强度并不均衡。** TRACE 将偏好细化到联系人和时间，PreferenceScene 从局部反馈推断设计偏好，QuirkyMind 保留人格中的情境性例外；The Value of Personalization 则展示用户偏好信息在响应选择中的价值。与此同时，TRACE 样本较小且部分消融不显著，PreferenceScene 依赖模拟用户，预测胜率也不同于实际部署收益。**下周值得跟进：是否出现真实用户、按时间切分的长期评测，同时报告偏好变化后的适应效果、旧偏好误用率与执行成本。**
 
 </details>
 <!-- weekly-trend:end -->
@@ -90,6 +90,10 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 2. Benchmark / Dataset / Evaluation
+
++ **\[2026 Arxiv-2611\]** JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces. ([Paper](http://arxiv.org/pdf/2611.40844v1))
++ **\[2026 Arxiv-2611\]** Trait Collapse in Text-to-Image Generation: Evaluating and Mitigating Personality Inconsistency in Visual Storytelling. ([Paper](http://arxiv.org/pdf/2611.20381v1))
++ **\[2026 Arxiv-2611\]** Personalization of Basic and Moral Values Guiding LLM-Controlled Assistant Robots. ([Paper](http://arxiv.org/pdf/2611.18230v1))
 
 + **\[2026 Arxiv-2611\]** Characterizing Age-Conditioned Affective Reasoning in Vision-Language Models. ([Paper](http://arxiv.org/pdf/2611.25593))
 + **\[2026 Arxiv-2611\]** Who are you? The Personal Imitation Game. ([Paper](http://arxiv.org/pdf/2611.24888))
@@ -254,6 +258,15 @@ Personalization must be a paper's main task or technical contribution.
 
 ### 3. Memory / Retrieval-based Methods
 
++ **\[2026 Arxiv-2611\]** GistPilot: Gist-Trace-Guided Adaptive Memory Access for Personalized LLMs. ([Paper](http://arxiv.org/pdf/2611.40860v1))
++ **\[2026 Arxiv-2611\]** Towards Human-Like Interaction: A Structured Psychological Computation Framework for Persistent Personality, Dynamic Affect, and Experiential Learning. ([Paper](http://arxiv.org/pdf/2611.37352))
++ **\[2026 Arxiv-2611\]** AutoPersona: Continuous Personalization Injection for Long-Horizon Tasks. ([Paper](http://arxiv.org/pdf/2611.36908))
++ **\[2026 Arxiv-2611\]** P-FedSkill: A Personalized Federated Skill Learning Framework under Task Heterogeneity. ([Paper](http://arxiv.org/pdf/2611.33707))
++ **\[2026 Arxiv-2611\]** HyperHarness: Learning to Generate Personalized Agent Harnesses from User Histories. ([Paper](http://arxiv.org/pdf/2611.29062v1))
++ **\[2026 Arxiv-2611\]** HabitusMem: Belief Memory over Evolving User Preferences for LLM Agents. ([Paper](http://arxiv.org/pdf/2611.25855v1))
++ **\[2026 Arxiv-2611\]** KVUse: Reusable-KV User Memory for Efficient LLM Recommenders. ([Paper](http://arxiv.org/pdf/2611.21920v1))
++ **\[2026 Arxiv-2611\]** Personalized Language Models for One-to-Many Private Communications. ([Paper](http://arxiv.org/pdf/2611.19155v1))
+
 + **\[2026 Arxiv-2611\]** Some Memories Must Fade: Persistence and Decay of User Memories in Model Parameters. ([Paper](http://arxiv.org/pdf/2611.25235))
 
 + **\[2026 Arxiv-2611\]** Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction. ([Paper](https://arxiv.org/pdf/2611.10439))
@@ -402,6 +415,10 @@ Personalization must be a paper's main task or technical contribution.
 
 ### 4. Prompt / Vector / Decoding-time Methods
 
++ **\[2026 Arxiv-2611\]** The Value of Personalization in Large Language Model Responses. ([Paper](http://arxiv.org/pdf/2611.37536v1))
++ **\[2026 Arxiv-2611\]** PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank. ([Paper](http://arxiv.org/pdf/2611.34785))
++ **\[2026 Arxiv-2611\]** PreferenceScene: Personalized Indoor Scene Synthesis from Feedback. ([Paper](http://arxiv.org/pdf/2611.32099v1))
+
 + **\[2026 Arxiv-2611\]** Does Personality Persuade? Investigating Personality Trait Prompting and Persuasion in Large Language Models. ([Paper](http://arxiv.org/pdf/2611.06572v1))
 + **\[2026 Arxiv-2611\]** UPSHIFT: User Preference Steering from Human-AI Interaction Feedback Traces. ([Paper](http://arxiv.org/pdf/2611.02667v1))
 + **\[2026 Arxiv-2611\]** SYNC: A Training-Free Inference Controller for Dynamic Layer Selection in Multi-Persona Alignment. ([Paper](http://arxiv.org/pdf/2611.02636))
@@ -504,6 +521,11 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 5. SFT / RL / Preference Optimization Methods
+
++ **\[2026 Arxiv-2611\]** Faithful Persona Steering under Incongruity via Dual-Stream Refinement. ([Paper](http://arxiv.org/pdf/2611.31848v1))
++ **\[2026 Arxiv-2611\]** WASP: Continual Weight Adaptation for Streaming LLM Personalization. ([Paper](http://arxiv.org/pdf/2611.30134v1))
++ **\[2026 Arxiv-2611\]** More Than a Score: Reinforcement Learning with Verbalized Feedback for Generative Recommendation. ([Paper](http://arxiv.org/pdf/2611.22410v1))
++ **\[2026 Arxiv-2611\]** Sample-efficient Personalization of Large Language Model Alignment with Multidimensional User Preference Data. ([Paper](http://arxiv.org/pdf/2611.22210v1))
 
 + **\[2026 Arxiv-2611\]** PsyWorld: Profile-Conditioned World Modeling for Human Behavior Prediction. ([Paper](http://arxiv.org/pdf/2611.24999))
 + **\[2026 Arxiv-2611\]** What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User. ([Paper](http://arxiv.org/pdf/2611.07588))

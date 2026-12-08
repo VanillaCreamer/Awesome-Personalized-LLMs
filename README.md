@@ -9,40 +9,37 @@ Personalization must be a paper's main task or technical contribution.
 
 [Weekly highlights](#weekly-highlights) · [All papers](#papers) · [Contributing](#contributing)
 
-**389 papers across 5 research areas.**
+**396 papers across 5 research areas.**
 
 | Research area | What you will find | Papers |
 | :--- | :--- | ---: |
-| [Surveys & overviews](#1-survey--tutorial--framework) | Start here: surveys, tutorials, and frameworks. | 17 |
-| [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 103 |
-| [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 104 |
+| [Surveys & overviews](#1-survey--tutorial--framework) | Start here: surveys, tutorials, and frameworks. | 18 |
+| [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 104 |
+| [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 108 |
 | [Prompting & inference](#4-prompt--vector--decoding-time-methods) | Steer behavior with prompts, vectors, and decoding. | 62 |
-| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 103 |
+| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 104 |
 <!-- paper-navigation:end -->
 
 ## Weekly highlights
 
 <!-- weekly-trend:start -->
-**Week of 2026-12-02** · Based on this week's screened papers, not a popularity ranking.
+**Week of 2026-12-07** · Based on this week's screened papers, not a popularity ranking.
 
-- 记忆研究集中于“如何使用用户历史”，而不只是保存历史。
-- 持续适配同时追求更新效率、服务效率和反馈效率。
-- 评测从静态匹配延伸到长期有效性与多种人格表达。
 
 <details>
 <summary>Read the full analysis / 展开完整趋势分析</summary>
 
-> **📌 本周趋势 · 2026-12-02**
+> **📌 本周趋势 · 2026-12-07**
 >
-> 本轮共审阅 55 篇：接收 18 篇、候选 2 篇、拒绝 35 篇。以下仅依据本周筛选语料中的 20 篇接收及候选论文，不代表全球引用、下载或热度；拒绝论文仅计入筛选数量。缺少上期数据，因此不判断环比增长。
+> 本次共筛选 10 篇：接受 8 篇、候选 1 篇、拒绝 1 篇；新增清单为上述 7 篇。以下分析仅依据本周筛选语料中的 9 篇接受及候选论文，不代表全球引用、下载或热度，也不据此推断周际增长。拒绝论文仅计入筛选数量。
 >
-> 1. **记忆研究集中于“如何使用用户历史”，而不只是保存历史。** 记忆类占 9/20，其中 8 篇接收、1 篇候选，是本轮最集中的方向。GistPilot 学习是否检索及查询粒度，AutoPersona 让偏好持续参与子任务，HyperHarness 生成用户专属检索与指导代码，HabitusMem 明确偏好的证据、范围和有效状态。候选 HoMe 进一步提示记忆流程本身可被优化，但其摘要尚未明确个性化是否为核心目标。
+> - **记忆与检索是最集中的主题，重点落在记忆形成与使用条件。** 9 篇相关论文中，Memory / Retrieval-based Methods 占 4 篇。DoubtMem 约束写入操作的忠实性，GAPMem 明确偏好的适用边界，EMMA 分离情感与事实，Agent-R 将用户记忆用于上下文排序。这组工作共同关注个人信息如何被保存、维护和用于决策，但证据强度并不一致，尤其 GAPMem 仍属小规模探索。
 >
-> 2. **持续适配同时追求更新效率、服务效率和反馈效率。** 训练及偏好优化类有 4 篇，提示类有 3 篇；效率议题也贯穿记忆类。WASP 避免反复处理完整历史，KVUse 减少画像预填充，HyperHarness 将逐用户搜索转为共享生成器的一次构建；MPG-DPO 节约偏好查询，VerRec 用语言反馈引导探索。这些结果衡量的是不同成本，阅读时应分别核对训练、部署、推理与人工反馈预算。
+> - **偏好证据核验同时进入记忆与训练数据环节。** DoubtMem 与 HAFAR 都在错误传播前审核个人信息：前者监督记忆操作，后者过滤合成画像声明。HAFAR 还展示了仅看准确率的局限：MovieLens-1M 上朴素增强虽使 NDCG@10 增加 0.009，却伴随热门度上升和长尾覆盖下降。因此，忠实性与推荐分布指标是这批论文中值得共同追踪的评测方向。
 >
-> 3. **评测从静态匹配延伸到长期有效性与多种人格表达。** 评测类占 4/20，其中 3 篇接收、1 篇候选。JARVIS-Bench 覆盖真实长期轨迹中的主动帮助与隐式偏好；Trait Collapse 区分外观一致与人格行为一致；机器人价值研究区分用户自身价值与期望助手价值。候选 Recall or Recheck? 用 513 个任务考察历史记忆和当前应用状态的取舍，但其与个人记忆、用户适配的关联仍待确认。
+> - **参数适配与非参数适配在本批语料中并行出现。** SFT / RL / Preference Optimization Methods 有 2 篇。[WASP: Continual Weight Adaptation for Streaming LLM Personalization](http://arxiv.org/pdf/2611.30134v2) 从持续到达的交互维护用户表示，并通过共享超网络生成个人 LoRA；联邦个性化综述则把参数微调与提示、记忆、技能适配放在同一比较框架中。值得比较的是用户状态如何更新、每次更新的成本，以及协作收益能否转化为个人收益；现有材料不足以判定哪条路线更优。
 >
-> 4. **偏好表征更细化，但用户层面的证据强度并不均衡。** TRACE 将偏好细化到联系人和时间，PreferenceScene 从局部反馈推断设计偏好，QuirkyMind 保留人格中的情境性例外；The Value of Personalization 则展示用户偏好信息在响应选择中的价值。与此同时，TRACE 样本较小且部分消融不显著，PreferenceScene 依赖模拟用户，预测胜率也不同于实际部署收益。**下周值得跟进：是否出现真实用户、按时间切分的长期评测，同时报告偏好变化后的适应效果、旧偏好误用率与执行成本。**
+> - **个性化评测正在区分“像某个人”与“对某个人有用”。** PTT-Lab 用人工盲测、置信度和证据解释检验个体模拟；Agent-R 与 HAFAR 则考察推荐效用及其分布影响。唯一候选论文 [Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery](http://arxiv.org/pdf/2612.06553v1) 将使用习惯加权引入工具排序，但尚未明确展示用户级偏好建模与适配评测，只能视为待验证信号。**下周观察项：**关注它是否补充用户级对照与消融，能够区分使用习惯加权的个性化收益和通用重排序收益。
 
 </details>
 <!-- weekly-trend:end -->
@@ -50,6 +47,8 @@ Personalization must be a paper's main task or technical contribution.
 ## Papers
 
 ### 1. Survey / Tutorial / Framework
+
++ **\[2026 Arxiv-2612\]** Federated LLM Personalization: from Fine-Tuning to Non-Parametric Agent Adaptation. ([Paper](http://arxiv.org/pdf/2612.03187v1))
 
 + **\[2026 Arxiv-2611\]** Avatar Intelligence: Amplifying Human Agency Through Persistent Personal Agents. ([Paper](http://arxiv.org/pdf/2611.03092))
 
@@ -90,6 +89,8 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 2. Benchmark / Dataset / Evaluation
+
++ **\[2026 Arxiv-2612\]** PTT-Lab: A Platform for Multi-Granularity Personalized Turing Tests. ([Paper](http://arxiv.org/pdf/2612.06886v1))
 
 + **\[2026 Arxiv-2611\]** JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces. ([Paper](http://arxiv.org/pdf/2611.40844v1))
 + **\[2026 Arxiv-2611\]** Trait Collapse in Text-to-Image Generation: Evaluating and Mitigating Personality Inconsistency in Visual Storytelling. ([Paper](http://arxiv.org/pdf/2611.20381v1))
@@ -257,6 +258,11 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 3. Memory / Retrieval-based Methods
+
++ **\[2026 Arxiv-2612\]** DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction. ([Paper](http://arxiv.org/pdf/2612.06943v1))
++ **\[2026 Arxiv-2612\]** GAPMem: Boundary-First Graph-Constrained Preference Memory Formation for Personalized LLM Agents. ([Paper](http://arxiv.org/pdf/2612.05422v1))
++ **\[2026 Arxiv-2612\]** Emotion-Disentangled Memory Management Framework for LLM Agents. ([Paper](http://arxiv.org/pdf/2612.01725v1))
++ **\[2026 Arxiv-2612\]** Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation. ([Paper](http://arxiv.org/pdf/2612.01134v1))
 
 + **\[2026 Arxiv-2611\]** GistPilot: Gist-Trace-Guided Adaptive Memory Access for Personalized LLMs. ([Paper](http://arxiv.org/pdf/2611.40860v1))
 + **\[2026 Arxiv-2611\]** Towards Human-Like Interaction: A Structured Psychological Computation Framework for Persistent Personality, Dynamic Affect, and Experiential Learning. ([Paper](http://arxiv.org/pdf/2611.37352))
@@ -521,6 +527,8 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 5. SFT / RL / Preference Optimization Methods
+
++ **\[2026 Arxiv-2612\]** HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems. ([Paper](http://arxiv.org/pdf/2612.05834v1))
 
 + **\[2026 Arxiv-2611\]** Faithful Persona Steering under Incongruity via Dual-Stream Refinement. ([Paper](http://arxiv.org/pdf/2611.31848v1))
 + **\[2026 Arxiv-2611\]** WASP: Continual Weight Adaptation for Streaming LLM Personalization. ([Paper](http://arxiv.org/pdf/2611.30134v1))

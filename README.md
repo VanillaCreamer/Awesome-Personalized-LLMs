@@ -9,40 +9,35 @@ Personalization must be a paper's main task or technical contribution.
 
 [Weekly highlights](#weekly-highlights) · [All papers](#papers) · [Contributing](#contributing)
 
-**401 papers across 5 research areas.**
+**407 papers across 5 research areas.**
 
 | Research area | What you will find | Papers |
 | :--- | :--- | ---: |
 | [Surveys & overviews](#1-survey--tutorial--framework) | Start here: surveys, tutorials, and frameworks. | 18 |
-| [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 104 |
-| [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 112 |
+| [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 106 |
+| [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 115 |
 | [Prompting & inference](#4-prompt--vector--decoding-time-methods) | Steer behavior with prompts, vectors, and decoding. | 63 |
-| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 104 |
+| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 105 |
 <!-- paper-navigation:end -->
 
 ## Weekly highlights
 
 <!-- weekly-trend:start -->
-**Week of 2026-12-14** · Based on this week's screened papers, not a popularity ranking.
+**Week of 2026-12-21** · Based on this week's screened papers, not a popularity ranking.
 
-- 记忆构建与更新是本轮最集中的主题。
-- 记忆优化呈现不同的监督路径。
-- 个体证据与外部信息如何结合，成为可检验的设计问题。
 
 <details>
 <summary>Read the full analysis / 展开完整趋势分析</summary>
 
-> **📌 本周趋势 · 2026-12-14**
+> **📌 本周趋势 · 2026-12-21**
 >
-> 本轮共审阅 36 篇：接收 5 篇、候选 0 篇、拒绝 31 篇。以下观察仅反映本周筛选语料，不代表全球引用、下载或热度；拒绝论文仅计入筛选数量，不作为趋势证据。没有上期对照数据，因此不判断周环比变化。
+> 以下观察仅反映**本次周度筛选语料**，不代表全球引用、下载或热度。本次共审阅 27 篇，通过 7 篇、候选 0 篇、排除 20 篇；排除项仅计入筛选数量。通过论文中，记忆／检索 4 篇、评估基准 2 篇、偏好优化 1 篇；本周新增清单为其中 6 篇。未提供上期数据，因此不判断环比变化。
 >
-> 1. **记忆构建与更新是本轮最集中的主题。** 5 篇接收论文中有 4 篇属于记忆方向，占 80%。Adaptive Digital Twins 通过行为误差编辑画像，OPSDM 学习记忆操作，pix2mem-agent 学习写入视觉记忆，AgentApp 维护个人长短期记忆。共同关注点是如何形成和维护有用的个人状态，而不仅是检索已有记录。
+> - **记忆研究集中于内容选择、整合与适用边界。** 4/7 篇通过论文属于记忆方向。《Quantifying Modality Contribution》关注哪些观察值得保留，《Learning What to Remember》用下游奖励优化保留内容，《Setting, Topic, Target, and Goal》约束偏好的使用情境。[GAPMem](http://arxiv.org/pdf/2612.05422v2) 进一步以图关系表达证据、适用范围、冲突和更新，但当前实验规模与验证证据有限，宜作为探索性信号。
 >
-> 2. **记忆优化呈现不同的监督路径。** OPSDM 用双视角特权指导和在策略自蒸馏细化操作监督；pix2mem-agent 用信息量与视觉忠实度双奖励学习写入；Adaptive Digital Twins 用已观测行为纠正画像。这三篇提供了比较密集监督、强化学习奖励和反思反馈的具体切入点，但任务不同，不能直接据此排列方法优劣。
+> - **两项基准都把“找到证据并适时行动”纳入个性化能力。** LifeArcBench 的关键记录供给消融与 ProSeek-Bench 的需求／证据指标差距共同提示：识别用户需求并不等于能主动获取充分证据。前者考察长期委托中的查询与多约束处理，后者明确检查承诺前取得的证据和干预窗口，为主动助手提供互补的诊断方式。
 >
-> 3. **个体证据与外部信息如何结合，成为可检验的设计问题。** AgentApp 将个人记忆与群体模式结合，External Matching 则让已知个人回答在模型外筛选候选问卷。后者的方向性失败尤其值得关注：候选库多样性不足或叙事关联过强时，个性化收益并不稳定。两篇都提示应单独评估个人证据、共享信息或候选覆盖度的贡献。
->
-> 4. **评估覆盖长期行为、多模态效用和跨主题迁移。** Adaptive Digital Twins 使用纵向用户记录并报告跨模型与人工评估；pix2mem-agent 同时衡量问答收益与 token 使用；External Matching 检查相关性、编码误差和回归关系保真度。本轮证据支持关注多维评估，但尚不能说明这些方法在统一基准上具有一致优势。**下周观察项：**关注新论文是否在严格时间划分下测试偏好变化后的记忆纠错，并同时报告个性化质量与维护成本，以进一步检验长期适应能力。
+> - **优化目标更贴近个人效用，但必须检查覆盖率与用户差异。** 《Learning What to Remember》将下游收益归因到记忆内容；《Authenticity Gap》则揭示逐用户训练可能偏离真实风格。与此同时，情境偏好检索的精确率提升伴随召回率下降，说明“更有选择性”仍需与偏好覆盖共同评估。**下周值得跟踪**：是否出现将情境适用性或奖励驱动记忆接入长期主动助手的研究，并同时报告证据充分性、漏失机会、误干预和成本。
 
 </details>
 <!-- weekly-trend:end -->
@@ -92,6 +87,9 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 2. Benchmark / Dataset / Evaluation
+
++ **\[2026 Arxiv-2612\]** LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation. ([Paper](http://arxiv.org/pdf/2612.26010v1))
++ **\[2026 Arxiv-2612\]** ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?. ([Paper](http://arxiv.org/pdf/2612.26541))
 
 + **\[2026 Arxiv-2612\]** PTT-Lab: A Platform for Multi-Granularity Personalized Turing Tests. ([Paper](http://arxiv.org/pdf/2612.06886v1))
 
@@ -261,6 +259,10 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 3. Memory / Retrieval-based Methods
+
++ **\[2026 Arxiv-2612\]** Quantifying Modality Contribution in Continuous User Memory. ([Paper](http://arxiv.org/pdf/2612.29118))
++ **\[2026 Arxiv-2612\]** Learning What to Remember: Generative Memory Alignment via Downstream Verifiable Rewards. ([Paper](http://arxiv.org/pdf/2612.21862v1))
++ **\[2026 Arxiv-2612\]** Setting, Topic, Target, and Goal: Modeling Contextual Applicability for Preference Memory Retrieval in LLM Agents. ([Paper](http://arxiv.org/pdf/2612.10557v1))
 
 + **\[2026 Arxiv-2612\]** Adaptive Digital Twins of Social Media Users: A Reflective LLM Framework for Long-Horizon Behavior Modeling. ([Paper](http://arxiv.org/pdf/2612.16747))
 + **\[2026 Arxiv-2612\]** OPSDM: On-policy self-distillation for personalized agent memory via dual-perspective supervision. ([Paper](http://arxiv.org/pdf/2612.14993))
@@ -537,6 +539,8 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 5. SFT / RL / Preference Optimization Methods
+
++ **\[2026 Arxiv-2612\]** When the Base Model Disbelieves the User: The Authenticity Gap in LLM Personalization. ([Paper](http://arxiv.org/pdf/2612.19334v1))
 
 + **\[2026 Arxiv-2612\]** HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems. ([Paper](http://arxiv.org/pdf/2612.05834v1))
 

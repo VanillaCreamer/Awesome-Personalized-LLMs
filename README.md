@@ -1,6 +1,6 @@
-# Awesome Personalized Large Language Models
+# Awesome Personalized Agents / Large Language Models
 
-This repository collects the latest research progress on personalized large language models (LLMs), including preference alignment and user-customized generation. Comments and contributions are welcome.
+This repository collects the latest research progress on personalized large language models (LLMs) and personal agents, including personal memory management, preference alignment and user-customized generation. Comments and contributions are welcome.
 
 Personalization must be a paper's main task or technical contribution.
 

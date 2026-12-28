@@ -9,35 +9,36 @@ Personalization must be a paper's main task or technical contribution.
 
 [Weekly highlights](#weekly-highlights) · [All papers](#papers) · [Contributing](#contributing)
 
-**407 papers across 5 research areas.**
+**410 papers across 5 research areas.**
 
 | Research area | What you will find | Papers |
 | :--- | :--- | ---: |
-| [Surveys & overviews](#1-survey--tutorial--framework) | Start here: surveys, tutorials, and frameworks. | 18 |
+| [Surveys & overviews](#1-survey--tutorial--framework) | Start here: surveys, tutorials, and frameworks. | 19 |
 | [Benchmarks & datasets](#2-benchmark--dataset--evaluation) | Evaluate personalized capabilities and find datasets. | 106 |
 | [Memory & retrieval](#3-memory--retrieval-based-methods) | Build, update, and retrieve user-specific context. | 115 |
-| [Prompting & inference](#4-prompt--vector--decoding-time-methods) | Steer behavior with prompts, vectors, and decoding. | 63 |
-| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 105 |
+| [Prompting & inference](#4-prompt--vector--decoding-time-methods) | Steer behavior with prompts, vectors, and decoding. | 64 |
+| [Training & alignment](#5-sft--rl--preference-optimization-methods) | Adapt models with SFT, RL, and preference optimization. | 106 |
 <!-- paper-navigation:end -->
 
 ## Weekly highlights
 
 <!-- weekly-trend:start -->
-**Week of 2026-12-21** · Based on this week's screened papers, not a popularity ranking.
+**Week of 2026-12-28** · Based on this week's screened papers, not a popularity ranking.
 
+- 用户历史的价值判断成为共同问题。
+- 个人代理连接动态个体状态与外部服务。
+- 评估开始显式区分“有帮助”与“有依据”。
 
 <details>
 <summary>Read the full analysis / 展开完整趋势分析</summary>
 
-> **📌 本周趋势 · 2026-12-21**
+> **📌 本周趋势 · 2026-12-28**
 >
-> 以下观察仅反映**本次周度筛选语料**，不代表全球引用、下载或热度。本次共审阅 27 篇，通过 7 篇、候选 0 篇、排除 20 篇；排除项仅计入筛选数量。通过论文中，记忆／检索 4 篇、评估基准 2 篇、偏好优化 1 篇；本周新增清单为其中 6 篇。未提供上期数据，因此不判断环比变化。
+> 以下分析仅反映本次每周筛选语料，不代表全球引用量、下载量或热度。本次共审阅 8 篇：接受 4 篇、候选 0 篇、拒绝 4 篇；趋势依据为 4 篇接受论文，其中 3 篇列入上述新增清单。拒绝论文仅计入筛选数量。4 篇相关论文分别属于综述、记忆／检索、推理时方法和 SFT／RL，各 1 篇，尚无单一类别占优，也无前期数据支持环比判断。
 >
-> - **记忆研究集中于内容选择、整合与适用边界。** 4/7 篇通过论文属于记忆方向。《Quantifying Modality Contribution》关注哪些观察值得保留，《Learning What to Remember》用下游奖励优化保留内容，《Setting, Topic, Target, and Goal》约束偏好的使用情境。[GAPMem](http://arxiv.org/pdf/2612.05422v2) 进一步以图关系表达证据、适用范围、冲突和更新，但当前实验规模与验证证据有限，宜作为探索性信号。
->
-> - **两项基准都把“找到证据并适时行动”纳入个性化能力。** LifeArcBench 的关键记录供给消融与 ProSeek-Bench 的需求／证据指标差距共同提示：识别用户需求并不等于能主动获取充分证据。前者考察长期委托中的查询与多约束处理，后者明确检查承诺前取得的证据和干预窗口，为主动助手提供互补的诊断方式。
->
-> - **优化目标更贴近个人效用，但必须检查覆盖率与用户差异。** 《Learning What to Remember》将下游收益归因到记忆内容；《Authenticity Gap》则揭示逐用户训练可能偏离真实风格。与此同时，情境偏好检索的精确率提升伴随召回率下降，说明“更有选择性”仍需与偏好覆盖共同评估。**下周值得跟踪**：是否出现将情境适用性或奖励驱动记忆接入长期主动助手的研究，并同时报告证据充分性、漏失机会、误干预和成本。
+> 1. **用户历史的价值判断成为共同问题。** ITG 与 Knowing How to Profile 都深入处理历史信息，但前者关注“哪些偏好组合真正改善生成”，后者关注“哪些证据足以支持属性判断”。两篇共同提示：个性化系统需要显式判断历史信息的效用或可信度，不能仅凭检索相关性或模型生成的合理性。
+> 2. **个人代理连接动态个体状态与外部服务。** Personalization in the Age of Large Models 从理论上定义个人代理的中介角色；[AgentApp](http://arxiv.org/pdf/2612.14827v2) 则在应用使用预测中，以长短期记忆维护个体习惯与意图，并结合云端群体行为模式。这两篇分别提供问题框架和应用实例，值得关注个体状态更新与共享知识如何协同。
+> 3. **评估开始显式区分“有帮助”与“有依据”。** ITG 用偏好效用增益连接偏好选择和生成质量；DAUPI 同时考察选择性准确率、覆盖率及有效正确率，并允许拒绝不确定预测。两者对应不同任务，指标不能直接比较，却都让个性化质量超出单一输出得分。下周可重点关注：是否有工作将画像不确定性传递到偏好选择与生成阶段，并联合评估用户效用、证据可靠性和覆盖率。
 
 </details>
 <!-- weekly-trend:end -->
@@ -45,6 +46,8 @@ Personalization must be a paper's main task or technical contribution.
 ## Papers
 
 ### 1. Survey / Tutorial / Framework
+
++ **\[2026 Arxiv-2612\]** Personalization in the Age of Large Models. ([Paper](http://arxiv.org/pdf/2612.33295v1))
 
 + **\[2026 Arxiv-2612\]** Federated LLM Personalization: from Fine-Tuning to Non-Parametric Agent Adaptation. ([Paper](http://arxiv.org/pdf/2612.03187v1))
 
@@ -431,6 +434,8 @@ Personalization must be a paper's main task or technical contribution.
 
 ### 4. Prompt / Vector / Decoding-time Methods
 
++ **\[2026 Arxiv-2612\]** Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling. ([Paper](http://arxiv.org/pdf/2612.36552v1))
+
 + **\[2026 Arxiv-2612\]** Personalizing Synthetic Respondents through External Matching: Evidence from Cross-Topic Response Generation. ([Paper](http://arxiv.org/pdf/2612.16281))
 
 + **\[2026 Arxiv-2611\]** The Value of Personalization in Large Language Model Responses. ([Paper](http://arxiv.org/pdf/2611.37536v1))
@@ -539,6 +544,8 @@ Personalization must be a paper's main task or technical contribution.
 [Back to contents](#contents)
 
 ### 5. SFT / RL / Preference Optimization Methods
+
++ **\[2026 Arxiv-2612\]** Identify Then Generate: Curriculum Reinforcement Learning with Preference Utility Gain for Personalized Text Generation. ([Paper](http://arxiv.org/pdf/2612.31934v1))
 
 + **\[2026 Arxiv-2612\]** When the Base Model Disbelieves the User: The Authenticity Gap in LLM Personalization. ([Paper](http://arxiv.org/pdf/2612.19334v1))
 
